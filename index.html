@@ -2,149 +2,23 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Міні-гра привітання</title>
-  <style>
-    body {
-      margin: 0;
-      background: #14141f;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      overflow: hidden;
-      font-family: sans-serif;
-    }
-    canvas {
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Підключаємо Kaplay через CDN -->
-  <script src="https://unpkg.com/kaplay@3001.0.19/dist/kaplay.js"></script>
+  <div id="win-modal">
+    <div class="modal-box">
+      <h2>З днем народження! 🎉</h2>
+      <p>Ти зібрав усі сердечка та пройшов рівень!</p>
+      <!-- Сюди на наступному кроці вставимо відео -->
+      <div id="video-placeholder">Тут буде твоє відео-привітання 🎬</div>
+      <button id="restart-btn">Грати ще раз</button>
+    </div>
+  </div>
 
-  <script>
-    // 1. Ініціалізуємо гру в мінімалістичному темному стилі
-    kaplay({
-      width: 800,
-      height: 450,
-      background: [26, 26, 46], // Темно-синій фон
-    });
-
-    // Вмикаємо гравітацію
-    setGravity(1600);
-
-    // 2. Створюємо гравця (поки мінімалістичний білий чоловічок-прямокутник)
-    const player = add([
-      rect(28, 40, { radius: 6 }),
-      pos(60, 300),
-      color(255, 255, 255),
-      area(),
-      body(),
-      "player"
-    ]);
-
-    // Керування з клавіатури (Стрілки або A/D + Пробіл/W)
-    const SPEED = 320;
-    const JUMP_FORCE = 620;
-
-    onKeyDown("left", () => player.move(-SPEED, 0));
-    onKeyDown("a", () => player.move(-SPEED, 0));
-    onKeyDown("right", () => player.move(SPEED, 0));
-    onKeyDown("d", () => player.move(SPEED, 0));
-
-    function jump() {
-      if (player.isGrounded()) {
-        player.jump(JUMP_FORCE);
-      }
-    }
-    onKeyPress("space", jump);
-    onKeyPress("up", jump);
-    onKeyPress("w", jump);
-
-    // 3. Будуємо підлогу та платформи
-    function addPlatform(x, y, w, h = 20) {
-      add([
-        rect(w, h, { radius: 4 }),
-        pos(x, y),
-        color(78, 78, 110),
-        area(),
-        body({ isStatic: true }),
-      ]);
-    }
-
-    addPlatform(0, 410, 800, 40);    // Підлога
-    addPlatform(180, 320, 140);      // Платформа 1
-    addPlatform(390, 240, 140);      // Платформа 2
-    addPlatform(600, 170, 160);      // Верхня фінішна платформа
-
-    // 4. Небезпечна калюжа (як у Вогонь і Вода)
-    add([
-      rect(110, 12, { radius: 4 }),
-      pos(330, 402),
-      color(255, 71, 87), // Яскраво-червона/кислотна калюжа
-      area(),
-      "hazard"
-    ]);
-
-    // 5. Сердечка (поки у вигляді рожевих ромбів/квадратів, далі замінимо на іконки)
-    let heartsCollected = 0;
-    const totalHearts = 2;
-
-    const scoreLabel = add([
-      text(`Сердечка: 0 / ${totalHearts}`, { size: 20 }),
-      pos(24, 20),
-      color(255, 255, 255)
-    ]);
-
-    function addHeart(x, y) {
-      add([
-        rect(18, 18, { radius: 4 }),
-        pos(x, y),
-        rotate(45),
-        color(255, 107, 129),
-        area(),
-        "heart"
-      ]);
-    }
-
-    addHeart(240, 280);
-    addHeart(450, 200);
-
-    // 6. Фінішний портал
-    add([
-      rect(36, 56, { radius: 8 }),
-      pos(700, 114),
-      color(46, 213, 115), // Зелений портал
-      area(),
-      "finish"
-    ]);
-
-    // 7. Взаємодії (зіткнення)
-    // Збір сердечок
-    player.onCollide("heart", (heart) => {
-      destroy(heart);
-      heartsCollected++;
-      scoreLabel.text = `Сердечка: ${heartsCollected} / ${totalHearts}`;
-    });
-
-    // Падіння в калюжу -> повернення на старт
-    player.onCollide("hazard", () => {
-      player.pos = vec2(60, 300);
-      shake(6); // Легке тремтіння екрану для ефекту
-    });
-
-    // Дотик до фінішу
-    player.onCollide("finish", () => {
-      if (heartsCollected >= totalHearts) {
-        alert("Рівень пройдено! Тут відкриється відео привітання 🎉");
-        player.pos = vec2(60, 300);
-      } else {
-        scoreLabel.text = `Збери всі сердечка! (${heartsCollected}/${totalHearts})`;
-      }
-    });
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/kaplay@3001.0.19/dist/kaplay.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
