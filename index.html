@@ -1,20 +1,27 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Міні-гра привітання</title>
+  <title>Сюрпрайз</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="game-wrapper">
+    <div id="game-container"></div>
+  </main>
 
-  <div id="win-modal">
-    <div class="modal-box">
-      <h2>З днем народження! 🎉</h2>
-      <p>Ти зібрав усі сердечка та пройшов рівень!</p>
-      <!-- Сюди на наступному кроці вставимо відео -->
-      <div id="video-placeholder">Тут буде твоє відео-привітання 🎬</div>
-      <button id="restart-btn">Грати ще раз</button>
+  <div id="win-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <h2>С днём рождения муженьок!</h2>
+      <p>Ты собрал все сердечки и прошёл уровень!</p>
+      <video
+        id="win-video"
+        src="greeting.mp4"
+        controls
+        playsinline
+      ></video>
+      <button id="restart-btn" type="button">Играть снова</button>
     </div>
   </div>
 
